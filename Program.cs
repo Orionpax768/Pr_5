@@ -1,41 +1,125 @@
-﻿//****************************************************************
-// *Практтическая работа №4                                      *
-//* Выполнил: Абдуллаев Э.С.о, группа 2-ИСПд                     *
-//* Задание: составить программу работы линейного алгоритма      *
-//****************************************************************
 using System;
 using System.Collections.Generic;
-using System.Diagnostics.Eventing.Reader;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Pr_5
+namespace gameperson
 {
+    public struct Gamecharacter
+    {
+        //здоровье, имя, сила атаки, защита, уровень
+        string name;
+        uint health;
+        uint power;
+        uint protection;
+        sbyte level;
+        public Gamecharacter(string _name, uint _health, uint _power, uint _protection, sbyte _level)
+        {
+            name = _name;
+            health = _health;
+            power = _power;
+            protection = _protection;
+            level = _level;
+        }
+        public void Printinfo() //Вывод информации на экран
+        {
+            Console.WriteLine($"Информация о персонаже: \n" +
+                $"\t\nИмя: {name}" +
+                $"\t\nздоровье: {health}" +
+                $"\t\nсила атаки: {power}" +
+                $"\t\nзащита: {protection}" + 
+                $"\t\nуровень: {level}");
+            BadEvents();
+            Attack();
+        }
+        void BadEvents() //негативнно влияет на здоровье
+        {
+            Random rnd = new Random();
+            int badEvent = rnd.Next(0, 3);
+            switch (badEvent)
+            {
+                case 0:
+                    Console.WriteLine("\t\nЧувак, у тебя кровочение. После тяжёлого бухича, ты упал головой вниз, красава!");
+                    for (int i = 0; i <= 10; i++)
+                    {
+                        health -= 3;
+                    }
+                    break;
+                case 1:
+                    Console.WriteLine("\t\nУ вас отравление. Нефиг пить не закусывая!");
+                    for (int i = 0; i <= 10; i++)
+                    {
+                        health -= 1;
+                    }
+                    break;
+                case 2:
+                    Console.WriteLine("\t\nВы заболели. Выпей пиво!");
+                    for (int i = 0; i <= 10; i++)
+                    {
+                        health -= 1;    
+                    }
+                    break;
+            }
+            Console.BackgroundColor = ConsoleColor.Red;
+            Console.WriteLine($"Внимание! У вас понижен уровень здоровья. {health}");
+        }
+        void Attack()
+        {
+            Random rnd = new Random();
+            int targetDefence = rnd.Next(0, (int) health+10);
+            int damage = (int)power - targetDefence;
+            Console.ForegroundColor = ConsoleColor.Green;
+            if (damage == 0)
+            {
+                Console.WriteLine("Броня не пробита!");
+            }
+            if (damage < 3)
+            {
+                Console.WriteLine($"Вы нанесли: {damage}");
+            }
+            else 
+            {
+                Console.WriteLine($"Молодцы! Вы нанесли: {damage}");
+            }
+        }
+        void Recovery() 
+        {
+            Random rnd = new Random();
+            int badEvent = rnd.Next(0, 3);
+            switch (badEvent)
+            {
+                case 0:
+                    Console.WriteLine("\t\nЧувак, у тебя кровочение. После тяжёлого бухича, ты упал головой вниз, красава!");
+                    for (int i = 0; i <= 10; i++)
+                    {
+                        health -= 3;
+                    }
+                    break;
+                case 1:
+                    Console.WriteLine("\t\nУ вас отравление. Нефиг пить не закусывая!");
+                    for (int i = 0; i <= 10; i++)
+                    {
+                        health -= 1;
+                    }
+                    break;
+                case 2:
+                    Console.WriteLine("\t\nВы заболели. Выпей пиво!");
+                    for (int i = 0; i <= 10; i++)
+                    {
+                        health -= 1;
+                    }
+                    break;
+            }
+        }
+    }
     internal class Program
     {
         static void Main(string[] args)
         {
-            Console.Title = "Практическая работа №4"; //заголовок работы
-            Console.WriteLine("Здраствуйте!");
-            Console.Write("Введите x= "); 
-            double x =Convert.ToDouble(Console.ReadLine());//Ввод первой координаты
-            Console.Write("Введите y= ");
-            double y =Convert.ToDouble(Console.ReadLine());//Ввод второй координаты
-            Console.Write("Введите x2= ");
-            double x2 =Convert.ToDouble(Console.ReadLine()); //Ввод третьей координаты
-            Console.Write("Введите y2= ");
-            double y2 =Convert.ToDouble(Console.ReadLine());//Ввод четвёртой координаты
-            double s1 = x*x + y*y; //расстояние первой координаты
-            double s2 = x2*x2 + y2*y2; //расстояние второй координаты
-            if (s1 > s2)
-                Console.WriteLine("Первая точка ближе", s1);
-            else
-                if (s1 < s2)
-                Console.WriteLine("Вторая точка ближе", s2); //расстояние второй координаты
-            else
-                Console.WriteLine("Они равны");
-                Console.ReadKey();
+            Gamecharacter obj = new Gamecharacter("Хогг райдер", 100, 30, 20, 1);
+            obj.Printinfo();
+            Console.ReadKey();
         }
     }
 }
